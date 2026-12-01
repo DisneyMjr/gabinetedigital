@@ -50,9 +50,11 @@ $usar_carrossel = !empty($hero_banners);
 // MÁGICA DO ONESIGNAL: FUNÇÃO PARA CRIAR APP AUTOMÁTICO
 // =========================================================================
 function automatizarOneSignal($nome_vereador, $subdominio_completo) {
-    // 🛑 COLOQUE SUAS CHAVES DE ORGANIZAÇÃO AQUI
-    $user_auth_key = "os_v2_org_zd6bbm4nbrcbzbxrasaqgxzid5hqn5v577oei25qgfgtcapoc5h4esnldf74qsi6iig4oheebp4lptorrrws4mqcg6ubmrjwcl6imkq"; 
-    $org_id = "c8fc10b3-8d0c-441c-86f1-0481035f281f"; 
+    $user_auth_key = getenv('ONESIGNAL_ORG_AUTH_KEY');
+    $org_id = getenv('ONESIGNAL_ORG_ID');
+    if (!$user_auth_key || !$org_id) {
+        return ['app_id' => null, 'api_key' => null];
+    } 
 
     $dados = [
         'name' => 'Gabinete - ' . $nome_vereador,
@@ -71,7 +73,7 @@ function automatizarOneSignal($nome_vereador, $subdominio_completo) {
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_POST, true);
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($dados));
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, FALSE); 
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, TRUE); 
     
     $resposta = curl_exec($ch);
     curl_close($ch);
@@ -270,7 +272,7 @@ $modulos_sistema = [
 ];
 ?>
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" data-type="software">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -290,7 +292,6 @@ $modulos_sistema = [
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <style>
         :root {
@@ -486,8 +487,77 @@ $modulos_sistema = [
     </script>
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1687740479022420&ev=PageView&noscript=1" /></noscript>
     <!-- End Meta Pixel Code -->
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
+    <style>
+        :root {
+            --primary: #086758;
+            --primary-dark: #075044;
+            --accent: #97eac7;
+            --dark-bg: #102923;
+            --text-main: #142b26;
+            --text-muted: #50645d;
+            --soft-bg: #f4f7f2;
+            --gradient: #086758;
+        }
+        html { scroll-padding-top: 88px; }
+        body { overflow-x: clip; }
+        .skip-home { position: fixed; top: 8px; left: 8px; z-index: 100000; padding: 12px; background: #fff; color: #102923; }
+        .skip-home:not(:focus) { clip-path: inset(50%); }
+        a:focus-visible, button:focus-visible { outline: 3px solid #168879 !important; outline-offset: 4px; }
+        .navbar { background: #f4f7f2; box-shadow: none; border-bottom: 1px solid #d9e4db; }
+        .navbar-brand { background: none; -webkit-text-fill-color: currentColor; color: #142b26; }
+        .navbar .btn-outline-primary { --bs-btn-color: #086758; --bs-btn-border-color: #086758; --bs-btn-hover-bg: #086758; --bs-btn-hover-border-color: #086758; }
+        .btn-gradient { background: #086758; box-shadow: none; }
+        .btn-gradient:hover { background: #075044; box-shadow: none; transform: translateY(-2px); }
+        .btn-gradient:active, .hero-actions .btn:active { transform: translateY(1px); }
+        .hero-conversion { display: grid; align-items: center; min-height: 100svh; padding: 132px 0 64px; background: radial-gradient(ellipse at 82% 38%, #235747, transparent 57%), #102923; color: #fff; }
+        .hero-conversion::before { content: none; }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
+        .hero-title { font-size: clamp(2.8rem, 5.3vw, 5.1rem); font-weight: 700; letter-spacing: -.055em; line-height: 1; }
+        .hero-title span { color: #97eac7; }
+        .hero-subtitle { max-width: 44ch; color: #e0ebe5; font-size: clamp(1rem, 1.5vw, 1.125rem); }
+        .hero-kicker { color: #97eac7; font-size: .875rem; font-weight: 800; margin-bottom: 20px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .hero-actions .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 19px; font-size: .96rem; border-radius: 999px; }
+        .hero-actions .btn-gradient { background: #97eac7; color: #102923; }
+        .hero-actions .btn-gradient:hover { background: #c4f5df; }
+        .hero-fact { color: #d1e3d8; font-size: .875rem; margin: 20px 0 0; }
+        .app-frame { min-width: 0; overflow: hidden; background: #f5f8f3; color: #142b26; border: 1px solid #91bda8; border-radius: 18px; box-shadow: 0 22px 64px #071c1760; }
+        .app-frame-bar { display: flex; align-items: center; gap: 10px; padding: 13px 18px; font-size: .8rem; font-weight: 800; background: #e5eee6; }
+        .app-frame-bar i { color: #086758; }
+        .app-frame img { display: block; width: 100%; height: auto; background: #f5f8f3; }
+        .app-preview { padding: clamp(14px, 3vw, 34px); }
+        .app-preview h2 { font-size: clamp(1.3rem, 3vw, 2rem); }
+        .app-preview ol { list-style: none; padding: 0; margin: 20px 0 0; }
+        .app-preview li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid #d9e4db; }
+        .app-preview li i { width: 20px; color: #086758; }
+        section[id] { scroll-margin-top: 10px; }
+        .feature-card { border: 1px solid #d9e4db; box-shadow: none; border-radius: 16px; }
+        .feature-card h3 { font-size: 1.25rem; font-weight: 700; }
+        .feature-icon { color: #086758; background: #e5eee6; }
+        .pricing-section { background: #edf4ee; }
+        [data-enter] .hero-grid { animation: home-enter .55s ease-out both; }
+        @keyframes home-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        @media (max-width: 991px) {
+            .hero-grid { grid-template-columns: minmax(0, 1fr); }
+            .hero-conversion { padding: 104px 0 48px; }
+            .navbar .nav-link { min-height: 44px; display: flex; align-items: center; }
+        }
+        @media (max-width: 575px) {
+            .hero-title { font-size: clamp(2.35rem, 10vw, 3.25rem); }
+            .hero-actions .btn { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            [data-enter] .hero-grid, .floaty { animation: none !important; }
+            .btn { transition: none !important; }
+        }
+        .app-frame img[hidden] { display: none; }
+    </style>
 </head>
 <body>
+<a href="#conteudo" class="skip-home">Ir para o conteúdo</a>
 
 <?php if(!empty($erro_cadastro)): ?>
     <div class="alert alert-danger alert-dismissible fade show fixed-top m-3 shadow-lg" role="alert" style="z-index: 99999;">
@@ -508,93 +578,61 @@ $modulos_sistema = [
 <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
         <a class="navbar-brand" href="#topo"><i class="fas fa-layer-group me-2"></i>Gabinete<span class="fw-light">Digital</span></a>
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><i class="fas fa-bars"></i></button>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-center">
-                <li class="nav-item"><a class="nav-link" href="#problema">Problema</a></li>
+                <li class="nav-item"><a class="nav-link" href="#problema">Atendimento</a></li>
                 <li class="nav-item"><a class="nav-link" href="#sistema">Sistema</a></li>
                 <li class="nav-item"><a class="nav-link" href="#recursos">Funcionalidades</a></li>
                 <li class="nav-item"><a class="nav-link" href="#planos">Planos</a></li>
-                <li class="nav-item ms-lg-2"><a href="login.php" class="btn btn-outline-primary rounded-pill px-4 btn-sm fw-bold">Área do Cliente</a></li>
+                <li class="nav-item ms-lg-2"><a href="login.php" class="btn btn-outline-primary rounded-pill px-4 btn-sm fw-bold">Entrar no painel</a></li>
                 <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a href="#planos" class="btn btn-gradient btn-sm px-4 py-2">Teste grátis</a></li>
             </ul>
         </div>
     </div>
 </nav>
 
-<header id="topo" class="hero-conversion">
-    <div class="container position-relative" style="z-index:2;">
-        <div class="row align-items-center gy-5">
-            <div class="col-lg-6" data-aos="fade-right">
-                <div class="hero-badge mb-4"><i class="fas fa-bolt text-warning"></i> +50 mil solicitações já organizadas na plataforma</div>
-                <h1 class="hero-title mb-4">Pare de perder demanda de eleitor no <span class="text-gradient">WhatsApp e no papel</span>.</h1>
-                <p class="hero-subtitle mb-4">Centralize CRM de eleitores, ouvidoria, mapa de calor, agenda e site do mandato em um só painel — e mostre resultado real pra sua equipe e pra população.</p>
-
-                <div class="row g-3 mb-5">
-                    <div class="col-6"><div class="text-white fw-bold"><i class="fas fa-check-circle text-success me-2"></i>Sem fidelidade</div></div>
-                    <div class="col-6"><div class="text-white fw-bold"><i class="fas fa-check-circle text-success me-2"></i>Pronto em minutos</div></div>
-                    <div class="col-6"><div class="text-white fw-bold"><i class="fas fa-check-circle text-success me-2"></i>Funciona no celular</div></div>
-                    <div class="col-6"><div class="text-white fw-bold"><i class="fas fa-check-circle text-success me-2"></i>Suporte humanizado</div></div>
-                </div>
-
-                <div class="d-flex flex-wrap gap-3">
-                    <button onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})" class="btn btn-gradient btn-lg">QUERO ORGANIZAR MEU MANDATO</button>
-                    <a href="#sistema" class="btn btn-soft btn-lg"><i class="fas fa-desktop me-2"></i>VER O SISTEMA FUNCIONANDO</a>
-                </div>
-
-                <div class="trust-row">
-                    <div class="row text-center text-lg-start g-3">
-                        <div class="col-4"><div class="trust-number">+50k</div><small class="text-white-50 fw-semibold">solicitações registradas</small></div>
-                        <div class="col-4"><div class="trust-number">24h</div><small class="text-white-50 fw-semibold">gabinete online</small></div>
-                        <div class="col-4"><div class="trust-number">100%</div><small class="text-white-50 fw-semibold">responsivo</small></div>
-                    </div>
-                </div>
+<main id="conteudo" tabindex="-1">
+<section id="topo" class="hero-conversion" data-enter>
+    <div class="container hero-grid">
+        <div>
+            <p class="hero-kicker">Sistema de gestão para gabinetes</p>
+            <h1 class="hero-title mb-4">O atendimento do seu mandato <span>em um só lugar</span></h1>
+            <p class="hero-subtitle mb-4">Registre pedidos da população, acompanhe o andamento e organize os contatos e compromissos da equipe no mesmo painel.</p>
+            <div class="hero-actions">
+                <a href="#planos" class="btn btn-gradient">Começar teste grátis</a>
+                <a href="#sistema" class="btn btn-soft">Conhecer o sistema</a>
             </div>
-
-            <div class="col-lg-6" data-aos="fade-left">
-                <div class="hero-panel floaty">
-                    <div class="floating-card one"><i class="fas fa-bell text-danger me-2"></i>Nova solicitação recebida</div>
-                    <div class="floating-card two"><i class="fas fa-chart-line text-success me-2"></i>Base organizada</div>
-
-                    <?php
-                        $heroImg = 'assets/img/mockup_dashboard.png';
-                        if (!empty($hero_banners[0]['caminho_imagem'])) {
-                            $heroImg = $hero_banners[0]['caminho_imagem'];
-                        }
-                    ?>
-                    <img src="<?= htmlspecialchars($heroImg) ?>" alt="Painel do Gabinete Digital" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';">
-
-                    <div id="heroFallback" style="display:none;">
-                        <div class="demo-screen">
-                            <div class="fake-sidebar"></div>
-                            <div class="row g-3 mb-3">
-                                <div class="col-6"><div class="metric-card"><small class="text-muted fw-bold">Solicitações</small><h3 class="fw-bold mb-0">1.248</h3></div></div>
-                                <div class="col-6"><div class="metric-card"><small class="text-muted fw-bold">Eleitores</small><h3 class="fw-bold mb-0">8.932</h3></div></div>
-                            </div>
-                            <div class="map-placeholder mb-3"></div>
-                            <div class="fake-bar mb-2"><span style="width:86%"></span></div>
-                            <div class="fake-bar mb-2"><span style="width:63%"></span></div>
-                            <div class="fake-bar"><span style="width:74%"></span></div>
-                        </div>
-                    </div>
-                </div>
+            <p class="hero-fact">Mais de 50 mil solicitações registradas na plataforma</p>
+        </div>
+        <div class="app-frame" data-visual>
+            <div class="app-frame-bar"><i class="fas fa-layer-group" aria-hidden="true"></i> Gabinete Digital</div>
+            <?php $heroImg = $hero_banners[0]['caminho_imagem'] ?? 'assets/img/mockup_dashboard.png'; ?>
+            <img src="<?= htmlspecialchars($heroImg, ENT_QUOTES, 'UTF-8') ?>" alt="Painel do Gabinete Digital" fetchpriority="high" onerror="this.hidden=true; document.getElementById('heroFallback').hidden=false;">
+            <div id="heroFallback" class="app-preview" hidden>
+                <h2>Atendimento do mandato</h2>
+                <ol>
+                    <li><i class="fas fa-inbox" aria-hidden="true"></i> Receber solicitações</li>
+                    <li><i class="fas fa-users" aria-hidden="true"></i> Consultar contatos</li>
+                    <li><i class="fas fa-calendar" aria-hidden="true"></i> Acompanhar a agenda</li>
+                </ol>
             </div>
         </div>
     </div>
-</header>
+</section>
 
 <section id="problema" class="section-pad bg-white">
     <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
+        <div class="text-center mb-5">
             <span class="section-eyebrow bg-danger bg-opacity-10 text-danger mb-3">Problema real</span>
             <h2 class="display-5 fw-bold mb-3">Seu gabinete ainda funciona no WhatsApp, papel e planilha?</h2>
             <p class="text-muted mx-auto" style="max-width:720px;">Sem um sistema, demandas se perdem, a equipe fica desorganizada e você não consegue medir o que está acontecendo no mandato.</p>
         </div>
         <div class="row g-4">
-            <div class="col-lg-3 col-md-6" data-aos="fade-up"><div class="card-soft text-center"><div class="feature-icon mx-auto text-danger" style="background:#fee2e2;"><i class="fas fa-times-circle"></i></div><h4 class="fw-bold">Demandas perdidas</h4><p class="text-muted mb-0">Pedidos da população esquecidos ou sem acompanhamento.</p></div></div>
-            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="card-soft text-center"><div class="feature-icon mx-auto text-warning" style="background:#fef3c7;"><i class="fas fa-users"></i></div><h4 class="fw-bold">Equipe sem controle</h4><p class="text-muted mb-0">Atendimentos espalhados e tarefas sem responsável claro.</p></div></div>
-            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="card-soft text-center"><div class="feature-icon mx-auto text-primary" style="background:#dbeafe;"><i class="fas fa-map"></i></div><h4 class="fw-bold">Sem visão da base</h4><p class="text-muted mb-0">Você não sabe onde estão apoiadores, bairros fortes e regiões com demandas.</p></div></div>
-            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="240"><div class="card-soft text-center"><div class="feature-icon mx-auto text-success" style="background:#dcfce7;"><i class="fas fa-bullhorn"></i></div><h4 class="fw-bold">Comunicação fraca</h4><p class="text-muted mb-0">Pouca interação e baixa aproximação com a população.</p></div></div>
+            <div class="col-lg-3 col-md-6"><div class="card-soft text-center"><div class="feature-icon mx-auto text-danger" style="background:#fee2e2;"><i class="fas fa-times-circle"></i></div><h4 class="fw-bold">Demandas perdidas</h4><p class="text-muted mb-0">Pedidos da população esquecidos ou sem acompanhamento.</p></div></div>
+            <div class="col-lg-3 col-md-6" data-aos-delay="80"><div class="card-soft text-center"><div class="feature-icon mx-auto text-warning" style="background:#fef3c7;"><i class="fas fa-users"></i></div><h4 class="fw-bold">Equipe sem controle</h4><p class="text-muted mb-0">Atendimentos espalhados e tarefas sem responsável claro.</p></div></div>
+            <div class="col-lg-3 col-md-6" data-aos-delay="160"><div class="card-soft text-center"><div class="feature-icon mx-auto text-primary" style="background:#dbeafe;"><i class="fas fa-map"></i></div><h4 class="fw-bold">Sem visão da base</h4><p class="text-muted mb-0">Você não sabe onde estão apoiadores, bairros fortes e regiões com demandas.</p></div></div>
+            <div class="col-lg-3 col-md-6" data-aos-delay="240"><div class="card-soft text-center"><div class="feature-icon mx-auto text-success" style="background:#dcfce7;"><i class="fas fa-bullhorn"></i></div><h4 class="fw-bold">Comunicação fraca</h4><p class="text-muted mb-0">Pouca interação e baixa aproximação com a população.</p></div></div>
         </div>
     </div>
 </section>
@@ -602,7 +640,7 @@ $modulos_sistema = [
 <section id="sistema" class="section-pad" style="background:#f1f5f9;">
     <div class="container">
         <div class="row align-items-center g-5">
-            <div class="col-lg-6" data-aos="fade-right">
+            <div class="col-lg-6">
                 <span class="section-eyebrow bg-primary bg-opacity-10 text-primary mb-3">Sistema completo</span>
                 <h2 class="display-5 fw-bold mb-4">O problema não é sua equipe. É não ter um sistema pra sustentar o mandato.</h2>
                 <p class="lead text-muted mb-5">Com o Gabinete Digital, cada solicitação, eleitor e compromisso fica registrado em um painel só — sua equipe atende mais rápido e você acompanha tudo em tempo real.</p>
@@ -611,7 +649,7 @@ $modulos_sistema = [
                 <div class="d-flex mb-4"><div class="me-3"><div class="feature-icon text-success" style="background:#dcfce7;"><i class="fas fa-map-marked-alt"></i></div></div><div><h5 class="fw-bold">Mapa de Calor</h5><p class="text-muted mb-0">Visualize regiões mais ativas e acompanhe demandas por localidade.</p></div></div>
                 <div class="d-flex"><div class="me-3"><div class="feature-icon text-danger" style="background:#fee2e2;"><i class="fas fa-comments"></i></div></div><div><h5 class="fw-bold">Ouvidoria Online</h5><p class="text-muted mb-0">Receba solicitações diretamente pelo portal do mandato.</p></div></div>
             </div>
-            <div class="col-lg-6" data-aos="fade-left">
+            <div class="col-lg-6">
                 <div class="demo-box">
                     <div class="demo-screen">
                         <div class="fake-sidebar"></div>
@@ -627,7 +665,7 @@ $modulos_sistema = [
                         </div>
                     </div>
                 </div>
-                <p class="text-center text-muted small mt-3 mb-0">Dica: depois você pode trocar esta prévia por um print real do painel.</p>
+                
             </div>
         </div>
     </div>
@@ -635,25 +673,25 @@ $modulos_sistema = [
 
 <section id="recursos" class="section-pad bg-white">
     <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
+        <div class="text-center mb-5">
             <span class="section-eyebrow bg-primary bg-opacity-10 text-primary mb-3">Funcionalidades</span>
-            <h2 class="display-5 fw-bold mb-3">Tudo que seu mandato precisa em um só lugar</h2>
-            <p class="text-muted mx-auto" style="max-width:680px;">Menos bagunça operacional. Mais controle, atendimento, comunicação e resultado.</p>
+            <h2 class="display-5 fw-bold mb-3">Ferramentas para o dia a dia do gabinete</h2>
+            <p class="text-muted mx-auto" style="max-width:680px;">Da chegada de um pedido à divulgação das ações do mandato.</p>
         </div>
         <div class="row g-4">
-            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon text-primary" style="background:#e0e7ff;"><i class="fas fa-users-cog"></i></div><h4>CRM de Eleitores</h4><p class="text-muted mb-0">Nunca mais perca o histórico de um eleitor. Bairro, pedido, contato — tudo buscável em segundos.</p></div></div>
-            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon text-danger" style="background:#fee2e2;"><i class="fas fa-map-marked-alt"></i></div><h4>Mapa de Calor</h4><p class="text-muted mb-0">Descubra em qual bairro sua base está mais forte e onde as demandas se concentram.</p></div></div>
-            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon text-success" style="background:#dcfce7;"><i class="fas fa-bullhorn"></i></div><h4>Ouvidoria Online</h4><p class="text-muted mb-0">A população registra o pedido sozinha, pelo celular — sua equipe só acompanha e resolve.</p></div></div>
-            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon text-info" style="background:#e0f2fe;"><i class="fas fa-laptop-code"></i></div><h4>Site do Mandato</h4><p class="text-muted mb-0">Tenha um endereço oficial pra mostrar transparência e projetos sem depender de rede social.</p></div></div>
-            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon text-warning" style="background:#fef3c7;"><i class="fas fa-calendar-alt"></i></div><h4>Agenda Política</h4><p class="text-muted mb-0">Sua equipe sabe exatamente onde você está e o que vem a seguir — sem troca de mensagem.</p></div></div>
-            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon" style="color:#ec4899;background:#fce7f3;"><i class="fas fa-wand-magic-sparkles"></i></div><h4>Redator IA e Artes</h4><p class="text-muted mb-0">Gere ofício, post e material de comunicação em minutos, sem depender de terceiros.</p></div></div>
+            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon text-primary" style="background:#e0e7ff;"><i class="fas fa-users-cog"></i></div><h3>CRM de Eleitores</h3><p class="text-muted mb-0">Nunca mais perca o histórico de um eleitor. Bairro, pedido, contato — tudo buscável em segundos.</p></div></div>
+            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon text-danger" style="background:#fee2e2;"><i class="fas fa-map-marked-alt"></i></div><h3>Mapa de Calor</h3><p class="text-muted mb-0">Descubra em qual bairro sua base está mais forte e onde as demandas se concentram.</p></div></div>
+            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon text-success" style="background:#dcfce7;"><i class="fas fa-bullhorn"></i></div><h3>Ouvidoria Online</h3><p class="text-muted mb-0">A população registra o pedido sozinha, pelo celular — sua equipe só acompanha e resolve.</p></div></div>
+            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon text-info" style="background:#e0f2fe;"><i class="fas fa-laptop-code"></i></div><h3>Site do Mandato</h3><p class="text-muted mb-0">Tenha um endereço oficial pra mostrar transparência e projetos sem depender de rede social.</p></div></div>
+            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon text-warning" style="background:#fef3c7;"><i class="fas fa-calendar-alt"></i></div><h3>Agenda Política</h3><p class="text-muted mb-0">Sua equipe sabe exatamente onde você está e o que vem a seguir — sem troca de mensagem.</p></div></div>
+            <div class="col-lg-4 col-md-6"><div class="feature-card"><div class="feature-icon" style="color:#ec4899;background:#fce7f3;"><i class="fas fa-wand-magic-sparkles"></i></div><h3>Redator IA e Artes</h3><p class="text-muted mb-0">Gere ofício, post e material de comunicação em minutos, sem depender de terceiros.</p></div></div>
         </div>
     </div>
 </section>
 
 <section class="section-pad" style="background:#0f172a;color:#fff;">
     <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
+        <div class="text-center mb-5">
             <span class="section-eyebrow mb-3" style="background:rgba(255,255,255,.1);color:#fff;">Depois do Gabinete Digital</span>
             <h2 class="display-5 fw-bold">Seu mandato deixa de apagar incêndio e começa a trabalhar com dados.</h2>
         </div>
@@ -667,12 +705,12 @@ $modulos_sistema = [
 
 <section class="section-pad bg-white">
     <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
+        <div class="text-center mb-5">
             <span class="section-eyebrow bg-success bg-opacity-10 text-success mb-3">Quem já usa</span>
             <h2 class="display-5 fw-bold mb-3">Gabinetes que saíram do WhatsApp e organizaram o mandato</h2>
         </div>
         <div class="row g-4">
-            <div class="col-lg-4" data-aos="fade-up">
+            <div class="col-lg-4">
                 <div class="card-soft h-100">
                     <div class="d-flex align-items-center mb-3">
                         <div class="feature-icon text-primary me-3" style="width:48px;height:48px;font-size:18px;background:#e0e7ff;"><i class="fas fa-quote-left"></i></div>
@@ -681,7 +719,7 @@ $modulos_sistema = [
                     <p class="text-muted mb-0">O sistema mudou completamento a organização do gabinete!</p>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="80">
+            <div class="col-lg-4" data-aos-delay="80">
                 <div class="card-soft h-100">
                     <div class="d-flex align-items-center mb-3">
                         <div class="feature-icon text-success me-3" style="width:48px;height:48px;font-size:18px;background:#dcfce7;"><i class="fas fa-quote-left"></i></div>
@@ -690,7 +728,7 @@ $modulos_sistema = [
                     <p class="text-muted mb-0">Recomendo muito o sistema, porque aproxima o gabinete à população!</p>
                 </div>
             </div>
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="160">
+            <div class="col-lg-4" data-aos-delay="160">
                 <div class="card-soft h-100">
                     <div class="d-flex align-items-center mb-3">
                         <div class="feature-icon me-3" style="width:48px;height:48px;font-size:18px;color:#ec4899;background:#fce7f3;"><i class="fas fa-quote-left"></i></div>
@@ -705,13 +743,13 @@ $modulos_sistema = [
 
 <section id="planos" class="pricing-section section-pad">
     <div class="container-fluid px-xl-5">
-        <div class="text-center mb-4" data-aos="fade-up">
+        <div class="text-center mb-4">
             <span class="section-eyebrow bg-primary bg-opacity-10 text-primary mb-3">Sem fidelidade</span>
             <h2 class="display-5 fw-bold text-dark">Escolha seu plano e comece hoje</h2>
             <p class="text-muted">Teste, assine e coloque seu gabinete digital para funcionar.</p>
         </div>
 
-        <div class="planos-wrapper" data-aos="fade-up">
+        <div class="planos-wrapper">
             <?php foreach($planos_db as $plano):
                 $is_free = ($plano['preco'] <= 0 && empty($plano['preco_texto']));
                 $is_popular = ($plano['preco'] > 100 && $plano['preco'] < 250);
@@ -768,7 +806,7 @@ $modulos_sistema = [
         </div>
         <div class="text-center mt-2 d-lg-none text-muted small"><i class="fas fa-arrows-alt-h me-1"></i> Deslize para o lado para ver todos os planos</div>
 
-        <div class="row justify-content-center mt-5" data-aos="fade-up">
+        <div class="row justify-content-center mt-5">
             <div class="col-lg-8">
                 <div class="d-flex align-items-center gap-4 flex-wrap justify-content-center p-4 rounded-4 bg-white shadow-sm border">
                     <div class="d-flex align-items-center gap-2"><i class="fas fa-shield-halved fa-lg text-primary"></i><span class="fw-bold small">Sem fidelidade — cancele quando quiser</span></div>
@@ -809,6 +847,7 @@ $modulos_sistema = [
     </div>
 </section>
 
+</main>
 <footer>
     <div class="container">
         <div class="row g-5">
@@ -872,7 +911,7 @@ $modulos_sistema = [
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 text-center p-4 rounded-4 shadow-lg bg-white text-dark">
             <?php if($is_pago && isset($pix_data) && !isset($pix_data['erro'])): ?>
-                <h3 class="fw-bold mb-2 text-dark">Falta pouco! 🚀</h3>
+                <h3 class="fw-bold mb-2 text-dark">Conclua seu cadastro</h3>
                 <?php if(!empty($pix_data['checkout_link'])): ?>
                     <p class="text-muted small mb-4">Clique no botão abaixo para assinar. Assim que o pagamento for confirmado, liberamos seu painel automaticamente.</p>
                     <div class="fs-1 text-success mb-3" style="font-weight:900;">R$ <?= number_format($preco_plano, 2, ",", ".") ?></div>
@@ -888,10 +927,10 @@ $modulos_sistema = [
                 <?php endif; ?>
                 <input type="hidden" id="tenant_id" value="<?= (int)$tenant_id ?>">
             <?php elseif(isset($pix_data['erro'])): ?>
-                <h3 class="text-danger fw-bold">Ops! Algo falhou.</h3><p><?= $pix_data['erro'] ?></p><a href="index.php" class="btn btn-secondary rounded-pill">Tentar novamente</a>
+                <h3 class="text-danger fw-bold">Erro no cadastro</h3><p><?= $pix_data['erro'] ?></p><a href="index.php" class="btn btn-secondary rounded-pill">Tentar novamente</a>
             <?php else: ?>
                 <div class="mb-4"><div class="spinner-grow text-success" style="width:4rem;height:4rem;"></div></div>
-                <h2 class="fw-bold display-5 mb-3 text-success">Sucesso! 🚀</h2><p class="fs-5 text-muted mb-5">Seu ambiente exclusivo foi criado.</p><a href="<?= $link_direto ?>" class="btn btn-success btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg">ACESSAR MEU PAINEL</a>
+                <h2 class="fw-bold display-5 mb-3 text-success">Cadastro concluído</h2><p class="fs-5 text-muted mb-5">Seu ambiente exclusivo foi criado.</p><a href="<?= $link_direto ?>" class="btn btn-success btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg">ACESSAR MEU PAINEL</a>
             <?php endif; ?>
         </div>
     </div>
@@ -901,9 +940,7 @@ $modulos_sistema = [
 <div class="mobile-cta d-lg-none"><button onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})">ORGANIZAR MEU MANDATO</button></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    AOS.init({ once:true, duration:650 });
 
     function abrirModal(tipo, planoSlug) {
         var modal = new bootstrap.Modal(document.getElementById('modalCadastro'));
