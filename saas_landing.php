@@ -911,7 +911,7 @@ $modulos_sistema = [
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 text-center p-4 rounded-4 shadow-lg bg-white text-dark">
             <?php if($is_pago && isset($pix_data) && !isset($pix_data['erro'])): ?>
-                <h3 class="fw-bold mb-2 text-dark">Falta pouco! 🚀</h3>
+                <h3 class="fw-bold mb-2 text-dark">Conclua seu cadastro</h3>
                 <?php if(!empty($pix_data['checkout_link'])): ?>
                     <p class="text-muted small mb-4">Clique no botão abaixo para assinar. Assim que o pagamento for confirmado, liberamos seu painel automaticamente.</p>
                     <div class="fs-1 text-success mb-3" style="font-weight:900;">R$ <?= number_format($preco_plano, 2, ",", ".") ?></div>
@@ -927,10 +927,10 @@ $modulos_sistema = [
                 <?php endif; ?>
                 <input type="hidden" id="tenant_id" value="<?= (int)$tenant_id ?>">
             <?php elseif(isset($pix_data['erro'])): ?>
-                <h3 class="text-danger fw-bold">Ops! Algo falhou.</h3><p><?= $pix_data['erro'] ?></p><a href="index.php" class="btn btn-secondary rounded-pill">Tentar novamente</a>
+                <h3 class="text-danger fw-bold">Erro no cadastro</h3><p><?= $pix_data['erro'] ?></p><a href="index.php" class="btn btn-secondary rounded-pill">Tentar novamente</a>
             <?php else: ?>
                 <div class="mb-4"><div class="spinner-grow text-success" style="width:4rem;height:4rem;"></div></div>
-                <h2 class="fw-bold display-5 mb-3 text-success">Sucesso! 🚀</h2><p class="fs-5 text-muted mb-5">Seu ambiente exclusivo foi criado.</p><a href="<?= $link_direto ?>" class="btn btn-success btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg">ACESSAR MEU PAINEL</a>
+                <h2 class="fw-bold display-5 mb-3 text-success">Cadastro concluído</h2><p class="fs-5 text-muted mb-5">Seu ambiente exclusivo foi criado.</p><a href="<?= $link_direto ?>" class="btn btn-success btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg">ACESSAR MEU PAINEL</a>
             <?php endif; ?>
         </div>
     </div>
